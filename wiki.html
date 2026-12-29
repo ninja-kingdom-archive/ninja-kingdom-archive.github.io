@@ -461,6 +461,10 @@
         currentIdx = i;
         if (currentTab === 'discussions') setTab('rendered');
         else { renderList(); renderMain(); }
+        if (window.innerWidth <= 860) {
+          var wm = document.querySelector('.wiki-main');
+          if (wm) wm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
       listEl.appendChild(b);
     });
