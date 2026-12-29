@@ -1,6 +1,6 @@
 # Historical Analysis: Cheat Ecosystem & Why No SWF/XML Survived Publicly
 
-Other Zynga Facebook Flash games (*CityVille*, *FarmVille*, *Empires & Allies*) survived partly because 2011–2013 cheaters routinely distributed modified `.swf` and `gameSettings.xml` files for Charles Proxy "Map Local". Our forensic reconstruction of 2013–2015 hack forums proves **why that never happened for *Ninja Kingdom* (`ninjaclans`)**.
+Other Zynga Facebook Flash games (*CityVille*, *FarmVille*, *Empires & Allies*) survived partly because 2011-2013 cheaters routinely distributed modified `.swf` and `gameSettings.xml` files for Charles Proxy "Map Local". Archived 2013-2015 hack forums explain **why that never happened for *Ninja Kingdom* (`ninjaclans`)**.
 
 ---
 
@@ -16,7 +16,7 @@ In mid-2013, `flashacking.net` migrated to vBulletin 4 (`showthread.php?*`) and 
    - Wayback: https://web.archive.org/web/20130907030328id_/http://flashacking.net:80/showthread.php?4167-Open-Jockey-hack-DojoMojo-Upgrade-Building-and-Worker
    - Indonesian account booster `okiemp2` (`facebook.com/groups/DojoMojoUNIVERSAL/`) offered paid TeamViewer boosting.
    - **`Morgs888`** (owner/admin of `flashacking.net`, well-known `.swf` modder for *Battle Pirates* / *Backyard Monsters* / *War Commander*) confirmed the exploit worked, banned `okiemp2` for leeching, and **never published a Dojo Mojo / Ninja Kingdom `.swf` mod**.
-3. **Thread `#155749` - `ninja-kingdom-hacks` (Dec 29, 2013 – Jan 2014)** *(The Smoking Gun)*
+3. **Thread `#155749` - `ninja-kingdom-hacks` (Dec 29, 2013 - Jan 2014)**
    - Wayback: `http://flashacking.net:80/forum/games-hacking/facebook-games-hacks-exploits-stuff/disucss-ask-question/155749-ninja-kingdom-hacks` (`20140105`, `20140107`)
    - Admin **`DaSpamer`** announced removing *Ninja Kingdom* from `Project_Flashacking` because Zynga executed target functions before memory patching could attach:
      > *"So bottom line modified SWF is the solution... Anyway, on this I call Morgs or any other .SWF makers. I'm removing Ninja Kingdom from Flashacking Project."*

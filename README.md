@@ -1,10 +1,14 @@
-# Ninja Kingdom (Dojo Mojo) - Preservation Evidence Archive
+# Ninja Kingdom (Dojo Mojo) Archive
 
-Non-commercial fan preservation archive for Zynga's discontinued Facebook Flash game *Ninja Kingdom* (formerly *Dojo Mojo*, July 2013 - July 7, 2015). **Live website:** https://ninja-kingdom-archive.github.io/
+If you played **Ninja Kingdom** (originally **Dojo Mojo**) on Facebook between July 2013 and July 7, 2015, you probably remember how it vanished once the servers went offline. We're a small group of former players who still miss the game, want to save everything that's left of it, and hope to get it playable again someday for old fans with zero commercial intent.
 
-**Found a file?** [Open a report](https://github.com/ninja-kingdom-archive/ninja-kingdom-archive.github.io/issues/new/choose) · **Takedown request?** [Request immediate removal](https://github.com/ninja-kingdom-archive/ninja-kingdom-archive.github.io/issues/new?template=takedown-request.yml)
+**Live site (8 languages):** https://ninja-kingdom-archive.github.io/
 
-## Key Identifiers (Search Old 2013-2015 Drives For)
+**Found a file on an old PC?** [Share a lead](https://github.com/ninja-kingdom-archive/ninja-kingdom-archive.github.io/issues/new/choose) · **Want something removed?** [Request immediate takedown](https://github.com/ninja-kingdom-archive/ninja-kingdom-archive.github.io/issues/new?template=takedown-request.yml)
+
+## Checking an Old 2013-2015 Computer or Drive?
+
+Searching for "Ninja Kingdom" or "Dojo Mojo" won't match old browser caches because Zynga served the game under the internal name `ninjaclans`. These are the exact strings that appear in surviving captures and cache dumps:
 
 | Field | Value |
 |---|---|
@@ -16,17 +20,17 @@ Non-commercial fan preservation archive for Zynga's discontinued Facebook Flash 
 | Zynga Game ID | `5000972` |
 | Binary SWF signature (39 B) | `60871d66be1fd166a11f62082401a161961f60871d2ce62a60871d2ce62a66a11f2401a161a11f` |
 
-## Contents
+## What's Inside This Repository
 
-- `index.html`: Bilingual (EN / TR) preservation dossier covering technical identifiers, Charles Proxy captures, AMF protocol, AS3 bytecode, cheat-forum history, 6 Maya 3D rigs, 2 concept sheets, featured wiki sprites, search audit, developer credits, and docs.
-- `wiki.html`: Offline reader for all 123 archived Fandom Wiki articles (with rendered stat tables, inline resource icons, internal links, local images, raw wikitext view) and 247 archived wall/forum messages.
-- `gallery.html`: Searchable, filterable browser for all 547 archived Fandom Wiki images (545 WebP + 2 ICO, 285 transparent alpha sprites, 13.2 MB total).
-- `assets/`: Charles Proxy captures (`charles/`), official Zynga branding & concept sheets (`official/`), Dave Tully Maya 3D rigs (`rigs/`), and Fandom Wiki images (`wiki/`).
-- `data/`: `wiki_data.js`, `articles.json`, `images_meta.json`, `discussions_sanitized.json`, `identifiers.json`.
-- `docs/`: Technical architecture, AMF protocol, Wave 1-3 search audit, cheat-forum history, Wayback reference URLs, Turkish deep-scan report, developer credits, surviving media list, and read-only `scan-old-pc-cache.ps1`.
+- `index.html`: Main site (8 languages via `data/i18n.js`) with simple steps for checking an old PC, gameplay screenshots and video links, 6 Maya 3D rigs, 2 concept sheets, featured wiki sprites, Charles Proxy captures, AMF protocol and AS3 bytecode notes, search audit, developer credits, and docs.
+- `wiki.html`: Offline reader for all 123 saved Fandom Wiki articles (stat tables, inline resource icons, internal links, local images, raw wikitext) plus 247 saved wall and forum posts.
+- `gallery.html`: Searchable gallery of all 547 saved Fandom Wiki images (545 WebP + 2 ICO, including 285 transparent alpha sprites, 13.2 MB total).
+- `assets/`: Charles Proxy captures (`charles/`), official Zynga banners and concept sheets (`official/`), Dave Tully Maya 3D rigs (`rigs/`), and Fandom Wiki images (`wiki/`).
+- `data/`: `i18n.js`, `wiki_data.js`, `articles.json`, `images_meta.json`, `discussions_sanitized.json`, `identifiers.json`.
+- `docs/`: Server and CDN notes, AMF protocol and bytecode notes, Wave 1-3 search audit, 2013-2015 forum history, Wayback links, Turkish deep-scan report, developer credits, surviving media list, and the read-only `scan-old-pc-cache.ps1` script.
 
-## Non-Commercial Purpose & Copyright / Takedown Notice
+## Fan Project & Takedown Notice
 
-This is an independent, strictly non-commercial fan preservation effort with no affiliation with Zynga. Its sole purpose is historical preservation and, if original client files are ever recovered, allowing former fans to play the discontinued game again with zero commercial intent.
+This is a hobby project put together by former players, with no affiliation with Zynga and zero commercial intent (no ads, no donations, and nothing for sale). We just want to keep the history of the game alive and, if the original client files ever turn up, hopefully let old fans play it again someday.
 
-All trademarks, game assets, 3D renders, concept sheets, and media remain the sole property of Zynga and their respective artists and contributors (including Dave Tully, Corey Barba, Casey Edwards, Fandom Wiki contributors, and original video uploaders). If you are a rights holder or creator and want any file, image, or reference removed, please open an issue or contact the maintainers and it will be removed immediately.
+All trademarks, game assets, 3D renders, concept sheets, and media belong to Zynga and the original artists and community contributors (including Dave Tully, Corey Barba, Casey Edwards, Fandom Wiki editors, and original video uploaders). If you are a rights holder, former developer, artist, or creator and want any file, image, or link removed, please [open a takedown issue](https://github.com/ninja-kingdom-archive/ninja-kingdom-archive.github.io/issues/new?template=takedown-request.yml) and we will remove it right away.

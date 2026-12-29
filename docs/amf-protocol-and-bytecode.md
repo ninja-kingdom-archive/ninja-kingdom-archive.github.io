@@ -89,7 +89,7 @@ resourcesStolen: {
 
 ---
 
-## 3. Client SWF Internals (Recovered Forensics)
+## 3. Client SWF Internals
 
 ### Built-in Developer Debug Console
 - Source: `flashacking.net` thread `#3622` (`dojo mojo by z***a`, posted July 28, 2013 by `cpw`).

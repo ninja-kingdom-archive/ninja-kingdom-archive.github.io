@@ -1,6 +1,6 @@
-# Exhaustive Public Web & Archive Search Audit (Waves 1–3)
+# Public Web & Archive Search Audit (Waves 1-3)
 
-This audit logs **every public archive, CDN, repository, forum, and database** checked across December 2026 so future preservationists do not waste time repeating confirmed dead ends.
+This log lists **every public archive, CDN, repository, forum, and database** checked in December 2026 so nobody has to repeat confirmed dead ends.
 
 ---
 
@@ -18,7 +18,7 @@ This audit logs **every public archive, CDN, repository, forum, and database** c
 | **Code Hosting & Pastebins** | GitHub (repos, commits, issues), GitLab, Bitbucket, Codeberg, Gitea, Sourcegraph, SourceForge, Google Code Archive, Pastebin, Gist, JustPaste, Rentry, Dpaste, Pastie, Ideone, ControlC, Ghostbin | **0** | Checked `ninjaclans`, `dojomojo`, `ninjakingdom`, `5000972`, `550934211623626`, `Game.7001153`, `removeDefenderToriiGate`, `pvev2_world1`, `EAABot`, `60 87 1d 66 be 1f`. |
 | **Zynga Revival Repos** | Full file trees of `besuper/CityVilleDotnet` (1,671 files), `Antonio225t/cityville` (19,113 files), `T-Tron/CityVille-Reboot` (2,085 files), `AcidCaos/raisetheempires` (1,496 files) | **0 *Ninja Kingdom* files** | Useful later as **AMFPHP server templates** if a client `.swf` is ever recovered. |
 | **Mobile / AIR Archives** | `iOSObscura` (17,668 files), `project-jellyapk` (484 files), APKPure, APKMirror | **0** | Strictly a Facebook/Web Flash game - never shipped native iOS, Android, or Adobe AIR builds. |
-| **Cheat / Hack Forums (EN, TR, RU, ID, ES, PT, ZH)** | `flashacking.net` (Wayback), `allbots.org` (Wayback), `konghack.com`, `elitepvpers.com`, `mpgh.net`, `cheatengine.org`, `fearlessrevolution.com`, `unknowncheats.me`, `trgala.com` / `trhackgala.blogspot.com`, `turkmmo`, `turkhackteam`, `donanimhaber`, `zhyk.ru`, `4pda`, `vk.com`, `nyit-nyit.net`, `kaskus.co.id`, `52pojie.cn`, `taringa.net`, `leethax.net`, `kivircikgl3.wix.com/lockerblue` | **0 SWFs / XMLs / `.ct`s** | Recovered historical smoking gun (`flashacking.net` #3622, #4167, #155749, #159333) + 39-byte raw AS3 AOB snippet. |
+| **Cheat / Hack Forums (EN, TR, RU, ID, ES, PT, ZH)** | `flashacking.net` (Wayback), `allbots.org` (Wayback), `konghack.com`, `elitepvpers.com`, `mpgh.net`, `cheatengine.org`, `fearlessrevolution.com`, `unknowncheats.me`, `trgala.com` / `trhackgala.blogspot.com`, `turkmmo`, `turkhackteam`, `donanimhaber`, `zhyk.ru`, `4pda`, `vk.com`, `nyit-nyit.net`, `kaskus.co.id`, `52pojie.cn`, `taringa.net`, `leethax.net`, `kivircikgl3.wix.com/lockerblue` | **0 SWFs / XMLs / `.ct`s** | Found key historical threads (`flashacking.net` #3622, #4167, #155749, #159333) + 39-byte raw AS3 AOB snippet. |
 | **Fandom Wiki Full Audit** | `ninja-kingdom.fandom.com` (all 123 articles, 1,294 non-mainspace talk/wall/forum pages, 308 Discussions API posts, 572 files) + sister wikis (`ninja-kingdom-encyclopedia.wikia.com`, `dojo-mojo.wikia.com`) | **0 SWFs / XMLs** | Preserves **420 PNGs** (including 285+ clean transparent cache-pulled sprites) and complete stat tables. |
 
 ---

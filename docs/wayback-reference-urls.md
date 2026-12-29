@@ -5,7 +5,7 @@
   https://web.archive.org/web/20150223035915/https://zynga.com/games/ninja-kingdom
 - **Support Hub (`support.zynga.com/home/ninja-kingdom`, 15 captures + 29 articles):**
   - Sample articles archived under `support.zynga.com/article/ninja-kingdom/*`: `Dojo-Mojo-Help-Center`, `Dojo-Mojo-Battle-Strategy`, `Clans-are-now-available`, `Palace-Level-8`, `Summoning-Oni-causing-a-crash`, `Missing-UI-buttons`, `Getting-Error-Code-28`, `Ninja-Kingdom-Known-Issues-List-en_US-1393432730516`.
-- **Official Portal PNGs (Preserved locally in `05-recovered-assets/official-media/`):**
+- **Official Portal PNGs (Saved locally in `assets/official/`):**
   - Desktop hero banner (505 KB): https://web.archive.org/web/20150223040552id_/https://zynga.com/sites/default/files/styles/gametop__standard/public/ninja_kingdom_gamelanding_desktop.png?itok=TAtDlOe3
   - Brand logo (130 KB): https://web.archive.org/web/20140719083458id_/https://support.zynga.com/resources/common/images/ninja-kingdom/ninja-kingdom-brand.png
   - Support background: https://web.archive.org/web/20140719090046id_/https://support.zynga.com/resources/common/images/ninja-kingdom/ninja-kingdom-background.png
@@ -35,5 +35,5 @@
 - **Archived `flashacking.net` Threads:**
   - https://web.archive.org/web/20130915201812id_/http://flashacking.net/showthread.php?3622-dojo-mojo-by-z***a
   - https://web.archive.org/web/20130907030328id_/http://flashacking.net:80/showthread.php?4167-Open-Jockey-hack-DojoMojo-Upgrade-Building-and-Worker
-- **Fandom Wiki (Live + Preserved locally in `05-recovered-assets/wiki-archive/`):**
+- **Fandom Wiki (Live + Saved locally in `assets/wiki/` & `wiki.html`):**
   https://ninja-kingdom.fandom.com/

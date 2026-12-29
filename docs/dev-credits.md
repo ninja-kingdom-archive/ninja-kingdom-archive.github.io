@@ -1,6 +1,6 @@
 # Development Team Credits
 
-*Ninja Kingdom* (*Dojo Mojo*) was developed by teams across **Zynga San Francisco** and **Zynga San Diego / Carlsbad** (2012-2015). This list is strictly for historical credit.
+*Ninja Kingdom* (*Dojo Mojo*) was developed by teams across **Zynga San Francisco** and **Zynga San Diego / Carlsbad** (2012-2015). Listed here simply to credit the developers and artists who made the game.
 
 | Name | Credited Role | Studio |
 |---|---|---|

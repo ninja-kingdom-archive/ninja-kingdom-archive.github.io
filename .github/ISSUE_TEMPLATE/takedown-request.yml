@@ -1,12 +1,12 @@
 name: Copyright / Takedown Request
-description: Request immediate removal of any image, document, or reference
+description: Ask for immediate removal of any image, document, or reference
 title: "[Takedown Request] "
 labels: ["takedown"]
 body:
   - type: markdown
     attributes:
       value: |
-        This is a strictly non-commercial fan preservation archive. If you are a copyright holder, former developer, artist, or content creator and want any file, image, or reference removed, please list it below and it will be removed immediately.
+        This is a small hobby archive made by former players with zero commercial intent and no affiliation with Zynga. If you own the rights to anything here, worked on the game, or created any of the artwork or videos and would like something removed, just list it below and we will take it down right away.
   - type: textarea
     id: items
     attributes:

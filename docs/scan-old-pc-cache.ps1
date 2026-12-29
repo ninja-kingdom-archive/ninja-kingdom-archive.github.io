@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Read-only forensic scanner for 2013-2015 Windows PC backups and old hard drives.
+    Read-only cache scanner for 2013-2015 Windows PC backups and old hard drives.
     Searches for cached Zynga Ninja Kingdom / Dojo Mojo ("ninjaclans") Flash files,
     browser cache entries (ASCII/UTF-8 and UTF-16LE), and Charles/Fiddler captures.
 

@@ -1,13 +1,13 @@
 name: I found a potential file or cache
-description: Report a surviving .swf, .xml, browser cache hit, or network capture (.chls/.saz/.har)
+description: Share a possible .swf, .xml, browser cache match, or network capture (.chls/.saz/.har)
 title: "[Found] "
 labels: ["lead"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for helping preserve Ninja Kingdom (Dojo Mojo)!
-        **Important:** Never upload or paste passwords, session cookies, auth tokens, or personal files. Keep your original files untouched.
+        Thanks for taking the time to check an old drive and help save Ninja Kingdom (Dojo Mojo)! Even a small cache match or file listing can help a lot.
+        **Quick safety reminder:** Please never upload or paste passwords, session cookies, auth tokens, or personal files, and keep your original files untouched.
   - type: input
     id: filename
     attributes:
@@ -23,7 +23,7 @@ body:
   - type: dropdown
     id: source_type
     attributes:
-      label: Where was it found?
+      label: Where did you find it?
       options:
         - Old browser cache (Chrome / Firefox / IE / Opera)
         - Flash Player cache / #SharedObjects

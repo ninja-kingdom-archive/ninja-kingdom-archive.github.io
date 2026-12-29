@@ -1,13 +1,13 @@
 # Ninja Kingdom / Dojo Mojo - Derin Web & Arşiv Tarama Raporu
 
 > [!IMPORTANT]
-> **Net Karar (Açık İnternet):** Açık web'de (Wayback Machine, Archive.org, Flashpoint canlı veritabanı, GitHub/GitLab/Bitbucket/Pastebin, uluslararası ve Türkçe hile forumları, YouTube 2013–2015 videoları, iOS/Android arşivleri) **indirilebilir tek bir `.swf`, `gameSettings.xml` veya `.chls`/`.saz`/`.har` kaydı kalmamıştır.** Oyun açık internette gerçek anlamda **lost media** durumundadır.
+> **Özet (Açık İnternet):** Açık web'de (Wayback Machine, Archive.org, Flashpoint canlı veritabanı, GitHub/GitLab/Bitbucket/Pastebin, uluslararası ve Türkçe hile forumları, YouTube 2013-2015 videoları, iOS/Android arşivleri) **indirilebilir tek bir `.swf`, `gameSettings.xml` veya `.chls`/`.saz`/`.har` kaydı kalmamıştır.** Oyun açık internette şu an kayıp durumdadır.
 >
-> **Ancak kritik bir keşif yaptık:** Oyunun gerçek dahili kod adı, üretim sunucusu, Facebook App ID'si ve **tam `.swf` CDN adresi** eski Türk Charles Proxy videolarının karelerinden birebir kurtarıldı. Şimdiye kadar (senin Reddit gönderin dahil) kimse bu gerçek kod adıyla tarayıcı önbelleği (cache) aramadığı için, özel cache arşivlerinde (Flashpoint Discord, Raise the Empires, eski oyuncuların PC'leri) hâlâ bir şans doğdu.
+> **Bulduğumuz önemli detay:** Oyunun gerçek dahili kod adı, üretim sunucusu, Facebook App ID'si ve **tam `.swf` CDN adresi** eski Türkçe Charles Proxy videolarının karelerinden birebir çıkarıldı. Daha önce kimse bu gerçek kod adıyla tarayıcı önbelleği (cache) aramadığı için, özel cache arşivlerinde (Flashpoint Discord, Raise the Empires, eski oyuncuların bilgisayarları) hâlâ bir şans var.
 
 ---
 
-## 1. Kritik Adli Bulgu: Oyunun Gerçek Kod Adı ve SWF/Sunucu Mimarisi
+## 1. Oyunun Gerçek Kod Adı ve SWF/Sunucu Mimarisi
 
 Eski Türkçe Charles Proxy videolarının (`SVfgN7odcPk` - 21 Ocak 2014 ve `xb4wqG-0jkw` - 13 Ocak 2014, kanal: Trgala Murat) kare kare incelenmesi ve `crt.sh` SSL sertifika şeffaflık kayıtlarıyla doğrulanan gerçek altyapı bilgileri:
 
@@ -85,7 +85,7 @@ Eski Türkçe Charles Proxy videolarının (`SVfgN7odcPk` - 21 Ocak 2014 ve `xb4
 
 ---
 
-## 2B. İkinci Dalga (Wave-2) `ninjaclans` Odaklı Kesin Kapanış Taraması
+## 2B. İkinci Dalga (Wave-2): `ninjaclans` Odaklı Ek Tarama
 
 Yeni bulunan `ninjaclans`, `Game.7001153.swf`, `Game.2001153.swf` ve `550934211623626` kimlikleriyle ilk dalgada bakılmayan tüm açık arşivler de tek tek kapatıldı:
 
@@ -99,7 +99,7 @@ Yeni bulunan `ninjaclans`, `Game.7001153.swf`, `Game.2001153.swf` ve `5509342116
 
 ---
 
-## 2C. Üçüncü Dalga (Wave-3) Derin OSINT & Birincil Kaynak Bulguları
+## 2C. Üçüncü Dalga (Wave-3): Ek Arşiv ve Portföy Taraması
 
 3. dalgada `Morgs888`, 39 baytlık AS3 AOB kodu (`60 87 1d 66 be 1f...`), tüm Pastebin klonları (`justpaste`, `rentry`, `dpaste`, `pastie`, `ideone`, `gist`), alternatif web arşivleri (`archive.ph`, `ghostarchive`, `perma.cc`, `megalodon.jp`), Fandom'un tüm 308 Discussions/Message Wall gönderisi + 572 dosyası ve eski Zynga geliştiricilerinin portföyleri tek tek tarandı.
 
@@ -108,7 +108,7 @@ Yeni bulunan `ninjaclans`, `Game.7001153.swf`, `Game.2001153.swf` ve `5509342116
   - `flashacking.net` konusu `3622` (`2013-07-28`): `cpw`, SWF içinde **`Shift + \``** tuşuyla açılan yerleşik bir debug konsolu bulunduğunu ve eski Sothink SWF Decompiler'ın dosyayı decompile edemediğini teyit etti.
   - Fandom Wiki'de 1.294 konuşma/mesaj duvarı/forum sayfası ve Discussions API'deki 308 gönderinin tamamında `.swf`/`.xml`/arşiv linki yok (`Canti-sama`'nın `IceTower-Lvl5.png` ve `Tank.png` dosyalarının doğrudan tarayıcı önbelleğinden alınan gevşek PNG'ler olduğu doğrulandı; `adf.ly/c3YBW` çözüldü ancak hedef YouTube videosu `rABTFYsQiVc` silinmiş).
 
-### Wave-3'te Kurtarılan Somut Birincil Kaynaklar (Tamamı Canlı / Doğrulanmış)
+### Wave-3'te Bulunan Kaynaklar (Canlı / Doğrulanmış)
 1. **Yeni Doğrulanan Backend PHP Uçları & Demo Uygulama (Wayback `apps.facebook.com/ninjakingdom*`):**
    - `apps.facebook.com/ninjakingdom/flash.php`
    - `apps.facebook.com/ninjakingdom/preauth.php`

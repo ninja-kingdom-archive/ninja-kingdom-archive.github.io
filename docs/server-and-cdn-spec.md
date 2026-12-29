@@ -1,6 +1,6 @@
 # Technical Architecture - Server, CDN & Platform Identifiers
 
-All values below are **primary-source verified** from 2014 Charles Proxy captures (`SVfgN7odcPk`, `xb4wqG-0jkw`), Certificate Transparency logs (`crt.sh`), Wayback Machine captures (`apps.facebook.com`, `support.zynga.com`, `zyngaplayerforums.com`), live Akamai edge headers, and College of Micronesia July 2014 proxy stats (`shark.comfsm.fm`).
+All values below come directly from 2014 Charles Proxy captures (`SVfgN7odcPk`, `xb4wqG-0jkw`), Certificate Transparency logs (`crt.sh`), Wayback Machine captures (`apps.facebook.com`, `support.zynga.com`, `zyngaplayerforums.com`), live Akamai edge headers, and College of Micronesia July 2014 proxy stats (`shark.comfsm.fm`).
 
 ---
 
@@ -33,7 +33,7 @@ All values below are **primary-source verified** from 2014 Charles Proxy capture
   - `https://zynga1-a.akamaihd.net:443`
   - `https://zynga2-a.akamaihd.net:443`
   - `https://zynga3-a.akamaihd.net:443`
-- **Live CDN Forensic Status (Checked Dec 2026):**
+- **Live CDN Status (Checked Dec 2026):**
   - `https://zynga1-a.akamaihd.net/ninjaclans/*` still routes at the Akamai edge to `Server: AkamaiNetStorage` (while root `/` falls through to `AmazonS3`), proving the `/ninjaclans/` NetStorage origin mapping once hosted the game - all tested files (`Game.7001153.swf`, `Game.2001153.swf`, `gameSettings.xml`, `Preloader.swf`, `crossdomain.xml`) return **HTTP 404 (purged)**.
 - **Loose Cached Asset Evidence:** Fandom Wiki uploader `Canti-sama` explicitly noted pulling clean PNGs directly from browser cache as late as March 20, 2015 (`IceTower-Lvl5.png`, `Tank.png`), confirming at least building/unit icons were downloaded as loose image assets by the Flash client rather than solely embedded inside `Game.*.swf`.
 
