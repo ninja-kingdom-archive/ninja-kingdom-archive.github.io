@@ -1,0 +1,68 @@
+{
+  "game": {
+    "titles": ["Ninja Kingdom", "Dojo Mojo"],
+    "internal_codename": "ninjaclans",
+    "developer": "Zynga (San Francisco & San Diego/Carlsbad)",
+    "active_dates": "2013-07 to 2015-07-07",
+    "zynga_game_id": "5000972",
+    "facebook_app_id": "550934211623626",
+    "observed_release_versions": ["14.02.05", "14.03.24"],
+    "observed_flash_revisions": ["7001153", "2001153"]
+  },
+  "urls": {
+    "facebook_canvas": [
+      "https://apps.facebook.com/ninjakingdom/",
+      "https://apps.facebook.com/dojomojo/",
+      "https://apps.facebook.com/ninjakingdom-demo/"
+    ],
+    "zynga_portal": [
+      "https://zynga.com/play/ninjakingdom",
+      "https://zynga.com/games/ninja-kingdom",
+      "https://zyngagames.com/play/ninjakingdom?cam=5000972"
+    ],
+    "game_servers": [
+      "https://fb.ninjaclans.zynga.com",
+      "http://fb.ninjaclans.zynga.com",
+      "staging.ninjaclans.zynga.com",
+      "dev1.ninjaclans.zynga.com",
+      "dev2.ninjaclans.zynga.com"
+    ],
+    "legacy_ip": "184.75.170.137",
+    "cdn_swf_exact": "https://zynga1-a.akamaihd.net/ninjaclans/7001153/Game.7001153.swf",
+    "cdn_hosts": [
+      "zynga1-a.akamaihd.net",
+      "zynga2-a.akamaihd.net",
+      "zynga3-a.akamaihd.net"
+    ],
+    "endpoints": [
+      "/flashservices/gateway.php",
+      "/record_stats.php",
+      "/leaderboard.php",
+      "/citygrid.php",
+      "/battlelog.php",
+      "/session.json",
+      "/splunkErrorLog.php",
+      "/flash.php",
+      "/preauth.php",
+      "/reward.php"
+    ]
+  },
+  "cache_grep_keywords": [
+    "ninjaclans",
+    "Game.7001153.swf",
+    "Game.2001153.swf",
+    "akamaihd.net/ninjaclans",
+    "fb.ninjaclans.zynga.com",
+    "550934211623626",
+    "5000972",
+    "pvev2_world1",
+    "removeDefenderToriiGate",
+    "jadeMineDestroyed",
+    "dojomojo",
+    "ninjakingdom"
+  ],
+  "binary_fingerprints": {
+    "as3_abc_unlimited_deploy_hex": "60871d66be1fd166a11f62082401a161961f60871d2ce62a60871d2ce62a66a11f2401a161a11f",
+    "debug_console_hotkey": "Shift+`"
+  }
+}

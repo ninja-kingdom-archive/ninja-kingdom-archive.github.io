@@ -1,0 +1,37 @@
+name: I found a potential file or cache
+description: Report a surviving .swf, .xml, browser cache hit, or network capture (.chls/.saz/.har)
+title: "[Found] "
+labels: ["lead"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping preserve Ninja Kingdom (Dojo Mojo)!
+        **Important:** Never upload or paste passwords, session cookies, auth tokens, or personal files. Keep your original files untouched.
+  - type: input
+    id: filename
+    attributes:
+      label: Filename(s) or folder name
+      placeholder: "e.g. Game.7001153.swf, data_2, capture.chls"
+    validations:
+      required: true
+  - type: input
+    id: size_date
+    attributes:
+      label: Approximate file size and modified date
+      placeholder: "e.g. 4.2 MB, Feb 2014"
+  - type: dropdown
+    id: source_type
+    attributes:
+      label: Where was it found?
+      options:
+        - Old browser cache (Chrome / Firefox / IE / Opera)
+        - Flash Player cache / #SharedObjects
+        - Charles / Fiddler / HAR capture
+        - Standalone .swf / .xml / backup folder
+        - Other
+  - type: textarea
+    id: details
+    attributes:
+      label: Extra notes
+      placeholder: Any helpful details (browser used, matched keyword like ninjaclans or 550934211623626, etc.)

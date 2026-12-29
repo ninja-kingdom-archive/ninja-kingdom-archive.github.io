@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninja Kingdom Image Gallery (547 Assets) - Preservation</title>
+<link rel="icon" type="image/png" href="assets/official/zynga_ninja_kingdom_app_icon_128.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wrap-wide topbar-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/official/zynga_ninja_kingdom_app_icon_128.png" alt="Ninja Kingdom icon">
+      <span>Ninja Kingdom Archive</span>
+    </a>
+    <div class="nav-links">
+      <a class="page-link" href="index.html" data-i18n="nav_home">Home</a>
+      <a class="page-link" href="wiki.html" data-i18n="nav_wiki">Wiki (123)</a>
+      <a class="page-link active" href="gallery.html" data-i18n="nav_gallery">Gallery (547)</a>
+    </div>
+    <select id="langSelect" class="lang-select" aria-label="Language"></select>
+  </div>
+</nav>
+
+<main class="wrap-wide" style="margin-top:16px;">
+  <div class="page-sheet" style="padding:18px 22px 24px;">
+  <div class="page-head">
+    <h1><span data-i18n="gal_h1">Archived Wiki Image Gallery</span> <span>(547)</span></h1>
+    <p class="note" style="margin:0;" data-i18n-html="gal_sub">
+      All 547 files archived from <code>ninja-kingdom.fandom.com</code> (545 WebP + 2 ICO, 13.2 MB total). Click any image to inspect full size, uploader, and metadata.
+    </p>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="galSearch" data-i18n-ph="gal_ph" placeholder="Search filename or uploader (e.g. Palace, Samurai)...">
+    <select id="galUploader"><option value="" data-i18n="gal_all_up">All uploaders</option></select>
+    <select id="galSort">
+      <option value="area">Sort: Largest first</option>
+      <option value="name">Sort: Name A-Z</option>
+      <option value="newest">Sort: Newest first</option>
+      <option value="oldest">Sort: Oldest first</option>
+    </select>
+    <label class="badge" style="cursor:pointer; display:inline-flex; gap:6px; align-items:center; padding:6px 10px;">
+      <input type="checkbox" id="galChecker" checked>
+      <span data-i18n="gal_checker">Checkerboard bg</span>
+    </label>
+  </div>
+
+  <div class="chips" id="galChips" style="margin-bottom:10px;">
+    <button class="chip active" data-cat="all">All (547)</button>
+    <button class="chip" data-cat="alpha">Transparent Sprites (285)</button>
+    <button class="chip" data-cat="hires">High-Res &ge;400px</button>
+    <button class="chip" data-cat="troops">Troops / Units</button>
+    <button class="chip" data-cat="buildings">Buildings / Defenses</button>
+    <button class="chip" data-cat="ui">UI / Quests / Icons</button>
+    <button class="chip" data-cat="other">Other</button>
+  </div>
+
+  <div class="note" id="galCount" style="margin-bottom:6px;"></div>
+  <div class="gal-grid" id="galGrid"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap-wide">
+    <p><span data-i18n-html="footer_wiki">Non-commercial fan preservation archive sourced from <code>ninja-kingdom.fandom.com</code>. All assets belong to Zynga and their respective contributors; any item will be removed immediately upon rights-holder request.</span> · <a href="https://github.com/ninja-kingdom-archive/ninja-kingdom-archive.github.io" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/ninja-kingdom-archive/ninja-kingdom-archive.github.io/issues/new?template=takedown-request.yml" target="_blank" rel="noopener">Takedown</a></p>
+  </div>
+</footer>
+
+<script src="data/i18n.js"></script>
+<script src="data/wiki_data.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var data = window.NK_WIKI;
+  if (!data) return;
+  var images = data.images || [];
+  var searchEl = document.getElementById('galSearch');
+  var upEl = document.getElementById('galUploader');
+  var sortEl = document.getElementById('galSort');
+  var chkEl = document.getElementById('galChecker');
+  var countEl = document.getElementById('galCount');
+  var gridEl = document.getElementById('galGrid');
+  var cat = 'all';
+
+  // Populate uploaders
+  var upCounts = {};
+  images.forEach(function (im) {
+    var u = im.user || 'Unknown';
+    upCounts[u] = (upCounts[u] || 0) + 1;
+  });
+  Object.keys(upCounts).sort(function (a, b) { return upCounts[b] - upCounts[a]; }).forEach(function (u) {
+    var opt = document.createElement('option');
+    opt.value = u;
+    opt.textContent = u + ' (' + upCounts[u] + ')';
+    upEl.appendChild(opt);
+  });
+
+  function render() {
+    var q = (searchEl.value || '').trim().toLowerCase();
+    var up = upEl.value;
+    var s = sortEl.value;
+    var useChecker = chkEl.checked;
+
+    var list = images.filter(function (im) {
+      if (cat === 'alpha' && !im.alpha) return false;
+      if (cat === 'hires' && Math.max(im.w, im.h) < 400) return false;
+      if ((cat === 'troops' || cat === 'buildings' || cat === 'ui' || cat === 'other') && im.cat !== cat) return false;
+      if (up && (im.user || 'Unknown') !== up) return false;
+      if (q && im.name.toLowerCase().indexOf(q) === -1 && (im.user || '').toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+
+    if (s === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    else if (s === 'newest') list.sort(function (a, b) { return (b.ts || '').localeCompare(a.ts || ''); });
+    else if (s === 'oldest') list.sort(function (a, b) { return (a.ts || '').localeCompare(b.ts || ''); });
+    else list.sort(function (a, b) { return (b.w * b.h) - (a.w * a.h); });
+
+    countEl.textContent = list.length + ' / ' + images.length;
+    gridEl.innerHTML = '';
+
+    var lbItems = list.map(function (im) {
+      return {
+        src: im.local,
+        title: im.name,
+        meta: im.w + 'x' + im.h + ' | ' + Math.round(im.size / 1024) + ' KB | ' + im.fmt.toUpperCase() + (im.alpha ? ' alpha' : '') + ' | uploader: ' + (im.user || '?') + (im.ts ? ' (' + im.ts + ')' : ''),
+        link: im.url,
+        checker: im.alpha
+      };
+    });
+
+    var frag = document.createDocumentFragment();
+    list.forEach(function (im, idx) {
+      var card = document.createElement('div');
+      card.className = 'gal-card';
+      var stage = document.createElement('div');
+      stage.className = 'gal-stage' + (useChecker && im.alpha ? ' checker' : '');
+      var img = document.createElement('img');
+      img.src = im.local;
+      img.alt = im.name;
+      img.loading = 'lazy';
+      stage.appendChild(img);
+      var meta = document.createElement('div');
+      meta.className = 'gal-meta';
+      var nm = document.createElement('div');
+      nm.className = 'gal-name';
+      nm.title = im.name;
+      nm.textContent = im.name;
+      var sub = document.createElement('div');
+      sub.className = 'gal-sub';
+      sub.textContent = im.w + 'x' + im.h + ' | ' + Math.round(im.size / 1024) + ' KB' + (im.alpha ? ' | alpha' : '') + (im.user ? ' | ' + im.user : '');
+      meta.appendChild(nm);
+      meta.appendChild(sub);
+      card.appendChild(stage);
+      card.appendChild(meta);
+      card.addEventListener('click', function () { window.NK.openLightbox(lbItems, idx); });
+      frag.appendChild(card);
+    });
+    gridEl.appendChild(frag);
+  }
+
+  document.querySelectorAll('#galChips .chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      cat = btn.getAttribute('data-cat');
+      document.querySelectorAll('#galChips .chip').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      render();
+    });
+  });
+  searchEl.addEventListener('input', render);
+  upEl.addEventListener('change', render);
+  sortEl.addEventListener('change', render);
+  chkEl.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>

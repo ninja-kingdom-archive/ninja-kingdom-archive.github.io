@@ -1,0 +1,21 @@
+name: Copyright / Takedown Request
+description: Request immediate removal of any image, document, or reference
+title: "[Takedown Request] "
+labels: ["takedown"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a strictly non-commercial fan preservation archive. If you are a copyright holder, former developer, artist, or content creator and want any file, image, or reference removed, please list it below and it will be removed immediately.
+  - type: textarea
+    id: items
+    attributes:
+      label: File(s), image(s), or URL(s) to remove
+      placeholder: List the exact file paths, page sections, or image names you would like removed.
+    validations:
+      required: true
+  - type: input
+    id: role
+    attributes:
+      label: Your relation to the material (optional)
+      placeholder: "e.g. Rights holder / Artist / Video uploader"

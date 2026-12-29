@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninja Kingdom Wiki Archive (123 Articles) - Preservation</title>
+<link rel="icon" type="image/png" href="assets/official/zynga_ninja_kingdom_app_icon_128.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wrap-wide topbar-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/official/zynga_ninja_kingdom_app_icon_128.png" alt="Ninja Kingdom icon">
+      <span>Ninja Kingdom Archive</span>
+    </a>
+    <div class="nav-links">
+      <a class="page-link" href="index.html" data-i18n="nav_home">Home</a>
+      <a class="page-link active" href="wiki.html" data-i18n="nav_wiki">Wiki (123)</a>
+      <a class="page-link" href="gallery.html" data-i18n="nav_gallery">Gallery (547)</a>
+    </div>
+    <select id="langSelect" class="lang-select" aria-label="Language"></select>
+  </div>
+</nav>
+
+<main class="wrap-wide" style="margin-top:16px;">
+  <div class="page-sheet" style="padding:18px 22px 24px;">
+  <div class="page-head">
+    <h1><span data-i18n="wiki_h1">Fandom Wiki Archive</span> <span>(123)</span></h1>
+    <p class="note" style="margin:0;" data-i18n-html="wiki_sub">
+      Offline readable archive of <code>ninja-kingdom.fandom.com</code>, including stat tables, internal wiki links, archived images, raw wikitext view, and 247 archived wall/forum messages.
+    </p>
+  </div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar">
+      <input type="search" id="wikiSearch" data-i18n-ph="wiki_ph" placeholder="Search article or text...">
+      <select id="wikiCat">
+        <option value="" data-i18n="wiki_all_cats">All categories</option>
+      </select>
+      <div class="note" id="wikiCount" style="font-size:12px;"></div>
+      <div class="wiki-list" id="wikiList"></div>
+    </aside>
+
+    <div class="wiki-main">
+      <div class="wiki-tabs">
+        <button class="chip active" type="button" data-tab="rendered" data-i18n="tab_article">Article View</button>
+        <button class="chip" type="button" data-tab="raw" data-i18n="tab_raw">Raw Wikitext</button>
+        <button class="chip" type="button" data-tab="discussions" data-i18n="tab_disc">Discussions (247)</button>
+      </div>
+      <div id="wikiBody"></div>
+    </div>
+  </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap-wide">
+    <p><span data-i18n-html="footer_wiki">Non-commercial fan preservation archive sourced from <code>ninja-kingdom.fandom.com</code>. All rights belong to Zynga and respective contributors; any item will be removed immediately upon rights-holder request.</span> · <a href="https://github.com/ninja-kingdom-archive/ninja-kingdom-archive.github.io" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/ninja-kingdom-archive/ninja-kingdom-archive.github.io/issues/new?template=takedown-request.yml" target="_blank" rel="noopener">Takedown</a></p>
+  </div>
+</footer>
+
+<script src="data/i18n.js"></script>
+<script src="data/wiki_data.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var data = window.NK_WIKI;
+  if (!data) return;
+
+  var articles = data.articles || [];
+  var fileMap = data.fileMap || {};
+  var discussions = data.discussions || [];
+  var artByLower = {};
+  articles.forEach(function (a, i) { artByLower[a.title.toLowerCase()] = i; });
+
+  var catCounts = {};
+  articles.forEach(function (a) {
+    (a.cats.length ? a.cats : ['Uncategorized']).forEach(function (c) {
+      catCounts[c] = (catCounts[c] || 0) + 1;
+    });
+  });
+  var catSel = document.getElementById('wikiCat');
+  Object.keys(catCounts).sort().forEach(function (c) {
+    var opt = document.createElement('option');
+    opt.value = c;
+    opt.textContent = c + ' (' + catCounts[c] + ')';
+    catSel.appendChild(opt);
+  });
+
+  var currentIdx = Math.max(0, artByLower['palace'] || 0);
+  var currentTab = 'rendered';
+  var searchEl = document.getElementById('wikiSearch');
+  var listEl = document.getElementById('wikiList');
+  var countEl = document.getElementById('wikiCount');
+  var bodyEl = document.getElementById('wikiBody');
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function resolveFile(name) {
+    var key = name.trim().replace(/^File:/i, '').replace(/^Image:/i, '').toLowerCase().replace(/ /g, '_');
+    return fileMap[key] || null;
+  }
+
+  // Real archived icons for {{ICON|icon=...}} templates (774 occurrences in wiki)
+  var iconLookup = {
+    gold: ['Gold.png', 'GoldTH.png'],
+    sushi: ['Sushi.png', 'SushiTH.png'],
+    jade: ['Jade.png', 'Jade_icon.png'],
+    xp: ['Xp.png'],
+    token: ['Token.png'],
+    shards: ['Shard.png'],
+    shard: ['Shard.png'],
+    checkbox: ['Check_icon.png'],
+    infobox: ['Info_icon.png']
+  };
+
+  function renderIconTemplate(inner) {
+    var m = inner.match(/icon\s*=\s*([A-Za-z0-9_ -]+)/i);
+    if (!m) return '';
+    var key = m[1].trim().toLowerCase();
+    var sizeM = inner.match(/size\s*=\s*(\d+)/i);
+    var h = sizeM ? Math.min(34, Math.max(16, Math.round(parseInt(sizeM[1], 10) * 0.6))) : 18;
+    var cands = iconLookup[key] || [];
+    for (var i = 0; i < cands.length; i++) {
+      var loc = resolveFile(cands[i]);
+      if (loc) {
+        return '<img class="wiki-icon" style="height:' + h + 'px;" src="' + esc(loc) + '" alt="' + esc(m[1].trim()) + '" title="' + esc(m[1].trim()) + '">';
+      }
+    }
+    return '<span class="badge">' + esc(m[1].trim()) + '</span>';
+  }
+
+  // Split table line on || or !! ONLY outside [[...]] and {{...}}
+  function splitCells(line, delim) {
+    var out = [];
+    var buf = '';
+    var brk = 0;
+    var crl = 0;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i];
+      var nx = line[i + 1] || '';
+      if (ch === '[' && nx === '[') { brk++; buf += '[['; i++; continue; }
+      if (ch === ']' && nx === ']' && brk > 0) { brk--; buf += ']]'; i++; continue; }
+      if (ch === '{' && nx === '{') { crl++; buf += '{{'; i++; continue; }
+      if (ch === '}' && nx === '}' && crl > 0) { crl--; buf += '}}'; i++; continue; }
+      if (brk === 0 && crl === 0 && ch === delim && nx === delim) {
+        out.push(buf);
+        buf = '';
+        i++;
+        continue;
+      }
+      buf += ch;
+    }
+    out.push(buf);
+    return out;
+  }
+
+  // Extract optional table cell attribute prefix (before single | outside [[...]] / {{...}})
+  function parseTableCell(raw, isHdr) {
+    var brk = 0;
+    var crl = 0;
+    var splitAt = -1;
+    for (var i = 0; i < raw.length; i++) {
+      var ch = raw[i];
+      var nx = raw[i + 1] || '';
+      if (ch === '[' && nx === '[') { brk++; i++; continue; }
+      if (ch === ']' && nx === ']' && brk > 0) { brk--; i++; continue; }
+      if (ch === '{' && nx === '{') { crl++; i++; continue; }
+      if (ch === '}' && nx === '}' && crl > 0) { crl--; i++; continue; }
+      if (brk === 0 && crl === 0 && ch === '|') {
+        splitAt = i;
+        break;
+      }
+    }
+    var attrs = '';
+    var txt = raw;
+    if (splitAt > -1) {
+      var prefix = raw.slice(0, splitAt).trim();
+      if (/^(?:style|class|scope|align|valign|width|colspan|rowspan|bgcolor)\b/i.test(prefix) || /=\s*["']/.test(prefix)) {
+        var cs = prefix.match(/colspan\s*=\s*["']?(\d+)/i);
+        var rs = prefix.match(/rowspan\s*=\s*["']?(\d+)/i);
+        if (cs) attrs += ' colspan="' + cs[1] + '"';
+        if (rs) attrs += ' rowspan="' + rs[1] + '"';
+        txt = raw.slice(splitAt + 1);
+      }
+    }
+    return { hdr: isHdr, attrs: attrs, txt: txt.trim() };
+  }
+
+  function formatInline(raw) {
+    var s = raw.replace(/<!--[\s\S]*?-->/g, '');
+    // Preserve safe inline semantic tags using tokens before escaping
+    var tokens = [];
+    function tok(html) {
+      tokens.push(html);
+      return '\u0001T' + (tokens.length - 1) + '\u0002';
+    }
+
+    // Strip <nowiki> tags while keeping their literal text
+    s = s.replace(/<\/?nowiki\s*\/?>/gi, '');
+    // Convert safe HTML tags to tokens
+    s = s.replace(/<br\s*\/?>/gi, function () { return tok('<br>'); });
+    s = s.replace(/<hr\s*\/?>/gi, function () { return tok('<hr>'); });
+    s = s.replace(/<b\b[^>]*>/gi, function () { return tok('<strong>'); });
+    s = s.replace(/<\/b>/gi, function () { return tok('</strong>'); });
+    s = s.replace(/<i\b[^>]*>/gi, function () { return tok('<em>'); });
+    s = s.replace(/<\/i>/gi, function () { return tok('</em>'); });
+    s = s.replace(/<s\b[^>]*>/gi, function () { return tok('<del>'); });
+    s = s.replace(/<\/s>/gi, function () { return tok('</del>'); });
+    s = s.replace(/<blockquote\b[^>]*>/gi, function () { return tok('<blockquote>'); });
+    s = s.replace(/<\/blockquote>/gi, function () { return tok('</blockquote>'); });
+    s = s.replace(/<ul\b[^>]*>/gi, function () { return tok('<ul>'); });
+    s = s.replace(/<\/ul>/gi, function () { return tok('</ul>'); });
+    s = s.replace(/<ol\b[^>]*>/gi, function () { return tok('<ol>'); });
+    s = s.replace(/<\/ol>/gi, function () { return tok('</ol>'); });
+    s = s.replace(/<li\b[^>]*>/gi, function () { return tok('<li>'); });
+    s = s.replace(/<\/li>/gi, function () { return tok('</li>'); });
+    // Strip presentational wrapper tags
+    s = s.replace(/<\/?(?:p|div|span|font|center|small|big|sub|sup|u)[^>]*>/gi, '');
+
+    // Handle wiki templates BEFORE escaping
+    s = s.replace(/\{\{([^{}]+)\}\}/g, function (_, inner) {
+      var t = inner.trim();
+      if (/^QuickLinks$/i.test(t) || /^PalacePoll$/i.test(t)) return '';
+      if (/^w:/i.test(t)) return t.replace(/^w:/i, '');
+      if (/^ICON\b/i.test(t)) return tok(renderIconTemplate(t));
+      return tok('<span class="badge">' + esc(t) + '</span>');
+    });
+
+    // Handle [[Category:...]] inline anywhere
+    s = s.replace(/\[\[Category:[^\]]+\]\]/gi, '');
+
+    // Handle [[File:...]] / [[Image:...]] (allowing nested [[...]] links inside captions)
+    s = s.replace(/\[\[(?:File|Image):([^\]|]+)((?:\|(?:(?:\[\[[^\]]*\]\])|[^\]])*)?)\]\]/gi, function (_, fname, opts) {
+      var loc = resolveFile(fname);
+      var optStr = opts || '';
+      var pxM = optStr.match(/(\d+)\s*px/i);
+      var px = pxM ? parseInt(pxM[1], 10) : 0;
+      if (loc) {
+        var isSmallIcon = (px > 0 && px <= 48) || /^(?:gold|sushi|jade|xp|token|shard|check_icon|info_icon|goldth|sushith)/i.test(fname.trim());
+        if (isSmallIcon && !/thumb/i.test(optStr)) {
+          var h = px ? Math.min(36, Math.max(16, px)) : 20;
+          return tok('<img class="wiki-icon" style="height:' + h + 'px;" src="' + esc(loc) + '" alt="' + esc(fname.trim()) + '" title="' + esc(fname.trim()) + '">');
+        }
+        return tok('<img class="wiki-inline-img" src="' + esc(loc) + '" alt="' + esc(fname.trim()) + '" loading="lazy" data-lb data-lb-group="wiki-art" data-lb-title="' + esc(fname.trim()) + '" data-lb-checker="1">');
+      }
+      return '';
+    });
+
+    // Handle internal [[Target|Label]] or [[Target]] (plus rare typo [[Target])
+    s = s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]?/g, function (_, target, label) {
+      var t = target.trim();
+      var disp = (label || t).trim();
+      var idx = artByLower[t.toLowerCase()];
+      if (idx !== undefined) {
+        return tok('<a href="#art" data-jump-art="' + idx + '">' + esc(disp) + '</a>');
+      }
+      return esc(disp);
+    });
+
+    // External [https://... label]
+    s = s.replace(/\[(https?:\/\/[^\s\]]+)\s+([^\]]+)\]/g, function (_, url, label) {
+      return tok('<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + '</a>');
+    });
+
+    // Escape remaining raw text
+    s = esc(s);
+
+    // Bold/italic wikitext (non-greedy so apostrophes inside quotes never break matching)
+    s = s.replace(/'''''([\s\S]+?)'''''/g, '<strong><em>$1</em></strong>');
+    s = s.replace(/'''([\s\S]+?)'''/g, '<strong>$1</strong>');
+    s = s.replace(/''([\s\S]+?)''/g, '<em>$1</em>');
+
+    // Restore HTML tokens
+    s = s.replace(/\u0001T(\d+)\u0002/g, function (_, n) { return tokens[parseInt(n, 10)]; });
+    return s;
+  }
+
+  function renderWikitext(wt) {
+    // Handle #REDIRECT [[Target]]
+    var redir = wt.match(/^\s*#REDIRECT\s*\[\[([^\]]+)\]\]/i);
+    if (redir) {
+      var target = redir[1].trim();
+      var idx = artByLower[target.toLowerCase()];
+      if (idx !== undefined) {
+        return '<div class="wiki-redirect">Redirect &rarr; <a href="#art" data-jump-art="' + idx + '">' + esc(target) + '</a></div>';
+      }
+      return '<div class="wiki-redirect">Redirect &rarr; ' + esc(target) + '</div>';
+    }
+
+    wt = wt.replace(/__NOTOC__|__TOC__|__NOEDITSECTION__/g, '');
+
+    // Extract <gallery> blocks first
+    var galleries = [];
+    wt = wt.replace(/<gallery[^>]*>([\s\S]*?)<\/gallery>/gi, function (_, inner) {
+      var html = '<div class="wiki-gallery-strip">';
+      inner.split(/\r?\n/).forEach(function (ln) {
+        ln = ln.trim();
+        if (!ln) return;
+        var parts = ln.split('|');
+        var fn = parts[0].trim();
+        var cap = (parts[1] || fn).trim();
+        var loc = resolveFile(fn);
+        if (loc) {
+          html += '<figure><img src="' + esc(loc) + '" alt="' + esc(fn) + '" loading="lazy" data-lb data-lb-group="wiki-art" data-lb-title="' + esc(fn) + '" data-lb-checker="1"><figcaption>' + esc(cap) + '</figcaption></figure>';
+        }
+      });
+      html += '</div>';
+      galleries.push(html);
+      return '\n__GALLERY_' + (galleries.length - 1) + '__\n';
+    });
+
+    var lines = wt.split(/\r?\n/);
+    var out = [];
+    var listType = null; // 'ul' | 'ol' | null
+    var inTable = false;
+    var tableRows = [];
+    var curRow = null;
+
+    function flushList() {
+      if (listType) { out.push('</' + listType + '>'); listType = null; }
+    }
+    function flushTable() {
+      if (!inTable) return;
+      if (curRow && curRow.length) tableRows.push(curRow);
+      var h = '<div class="table-wrap"><table>';
+      tableRows.forEach(function (row) {
+        h += '<tr>';
+        row.forEach(function (cell) {
+          var tag = cell.hdr ? 'th' : 'td';
+          h += '<' + tag + cell.attrs + '>' + formatInline(cell.txt) + '</' + tag + '>';
+        });
+        h += '</tr>';
+      });
+      h += '</table></div>';
+      out.push(h);
+      inTable = false; tableRows = []; curRow = null;
+    }
+
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      var tr = ln.trim();
+      // Strip leading MediaWiki colon indents when checking table start (e.g. :{| ... )
+      var trNoColon = tr.replace(/^:+\s*/, '');
+
+      var gMatch = tr.match(/^__GALLERY_(\d+)__$/);
+      if (gMatch) {
+        flushList(); flushTable();
+        out.push(galleries[parseInt(gMatch[1], 10)]);
+        continue;
+      }
+
+      if (trNoColon.indexOf('{|') === 0) {
+        flushList();
+        if (inTable) flushTable(); // cleanly close outer layout table before nested table
+        inTable = true; tableRows = []; curRow = [];
+        continue;
+      }
+      if (inTable) {
+        if (trNoColon.indexOf('|}') === 0) {
+          flushTable();
+        } else if (trNoColon.indexOf('|-') === 0) {
+          if (curRow && curRow.length) tableRows.push(curRow);
+          curRow = [];
+        } else if (trNoColon.indexOf('|+') === 0) {
+          // table caption skipped
+        } else if (trNoColon.indexOf('!') === 0 || trNoColon.indexOf('|') === 0) {
+          var isHdr = trNoColon.charAt(0) === '!';
+          var delim = isHdr ? '!' : '|';
+          var cells = splitCells(trNoColon.slice(1), delim);
+          cells.forEach(function (c) {
+            curRow.push(parseTableCell(c, isHdr));
+          });
+        } else if (curRow && curRow.length && tr) {
+          curRow[curRow.length - 1].txt += ' ' + tr;
+        }
+        continue;
+      }
+      if (trNoColon === '|}' || trNoColon === '|-') continue; // drop stray outer closing tags from nested layout tables
+
+      if (!tr) {
+        flushList();
+        continue;
+      }
+
+      if (/^-{4,}$/.test(tr)) {
+        flushList();
+        out.push('<hr>');
+        continue;
+      }
+
+      // Headings == Title == (also clean inner <b> tags)
+      var hm = tr.match(/^(={2,5})\s*(.*?)\s*\1$/);
+      if (hm) {
+        flushList();
+        var lvl = Math.min(4, hm[1].length);
+        out.push('<h' + lvl + '>' + formatInline(hm[2]) + '</h' + lvl + '>');
+        continue;
+      }
+
+      // Lists: * / ** / # / #*
+      var lm = tr.match(/^([*#]+)\s*(.*)$/);
+      if (lm) {
+        var markers = lm[1];
+        var itemTxt = lm[2].trim();
+        if (!itemTxt) continue; // skip stray empty "#" lines
+        var wantType = markers.charAt(0) === '#' ? 'ol' : 'ul';
+        var isSub = markers.length > 1;
+        if (listType !== wantType && !isSub) {
+          flushList();
+          out.push('<' + wantType + '>');
+          listType = wantType;
+        } else if (!listType) {
+          out.push('<' + wantType + '>');
+          listType = wantType;
+        }
+        out.push('<li' + (isSub ? ' class="wiki-subli"' : '') + '>' + formatInline(itemTxt) + '</li>');
+        continue;
+      }
+
+      if (/^\[\[Category:[^\]]+\]\]$/i.test(tr)) continue;
+      if (/^\{\{(?:QuickLinks|PalacePoll)\}\}$/i.test(tr)) continue;
+
+      flushList();
+      var isIndented = /^:+/.test(tr);
+      var cleanP = formatInline(isIndented ? trNoColon : tr).trim();
+      if (cleanP) {
+        out.push('<p' + (isIndented ? ' class="wiki-indent"' : '') + '>' + cleanP + '</p>');
+      }
+    }
+    flushList();
+    flushTable();
+    return out.join('\n');
+  }
+
+  function renderList() {
+    var q = (searchEl.value || '').trim().toLowerCase();
+    var cat = catSel.value;
+    var filtered = [];
+    articles.forEach(function (a, i) {
+      if (cat) {
+        var ac = a.cats.length ? a.cats : ['Uncategorized'];
+        if (ac.indexOf(cat) === -1) return;
+      }
+      if (q && a.title.toLowerCase().indexOf(q) === -1 && a.wikitext.toLowerCase().indexOf(q) === -1) return;
+      filtered.push(i);
+    });
+    countEl.textContent = filtered.length + ' / ' + articles.length;
+    listEl.innerHTML = '';
+    filtered.forEach(function (i) {
+      var a = articles[i];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wiki-item' + (i === currentIdx && currentTab !== 'discussions' ? ' active' : '');
+      b.innerHTML = esc(a.title) + '<small>' + esc((a.cats.join(', ') || 'Uncategorized') + (a.ts ? ' | ' + a.ts : '')) + '</small>';
+      b.addEventListener('click', function () {
+        currentIdx = i;
+        if (currentTab === 'discussions') setTab('rendered');
+        else { renderList(); renderMain(); }
+      });
+      listEl.appendChild(b);
+    });
+  }
+
+  function setTab(t) {
+    currentTab = t;
+    document.querySelectorAll('.wiki-tabs .chip').forEach(function (c) {
+      c.classList.toggle('active', c.getAttribute('data-tab') === t);
+    });
+    renderList();
+    renderMain();
+  }
+
+  function renderMain() {
+    if (currentTab === 'discussions') {
+      var dq = (searchEl.value || '').trim().toLowerCase();
+      var list = discussions.filter(function (d) {
+        if (!dq) return true;
+        return (d.title + ' ' + d.text + ' ' + d.user + ' ' + d.forum).toLowerCase().indexOf(dq) !== -1;
+      });
+      var html = '<p class="note">' + list.length + ' / ' + discussions.length + ' archived messages.</p>';
+      list.forEach(function (d) {
+        html += '<div class="disc-card">' +
+          '<div class="disc-head"><strong>' + esc(d.user) + '</strong>' +
+          '<span>' + esc(d.forum) + '</span>' +
+          (d.date ? '<span>' + esc(d.date) + '</span>' : '') +
+          (d.title ? '<span class="badge">' + esc(d.title) + '</span>' : '') +
+          '</div>' +
+          '<div class="disc-body">' + esc(d.text) + '</div>' +
+          '</div>';
+      });
+      bodyEl.innerHTML = html;
+      return;
+    }
+
+    var a = articles[currentIdx];
+    if (!a) return;
+    var badges = (a.cats.length ? a.cats : ['Uncategorized']).map(function (c) {
+      return '<span class="badge">' + esc(c) + '</span>';
+    }).join(' ');
+    var header = '<div class="wiki-article"><h1 class="art-title">' + esc(a.title) + '</h1>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">' + badges +
+      (a.ts ? '<span class="badge gold">Updated ' + esc(a.ts) + '</span>' : '') +
+      '</div>';
+
+    if (currentTab === 'raw') {
+      bodyEl.innerHTML = header + '<pre>' + esc(a.wikitext) + '</pre></div>';
+    } else {
+      bodyEl.innerHTML = header + renderWikitext(a.wikitext) + '</div>';
+    }
+  }
+
+  document.querySelectorAll('.wiki-tabs .chip').forEach(function (btn) {
+    btn.addEventListener('click', function () { setTab(btn.getAttribute('data-tab')); });
+  });
+  bodyEl.addEventListener('click', function (e) {
+    var j = e.target.closest && e.target.closest('[data-jump-art]');
+    if (j) {
+      e.preventDefault();
+      currentIdx = parseInt(j.getAttribute('data-jump-art'), 10);
+      setTab('rendered');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+  searchEl.addEventListener('input', function () {
+    renderList();
+    if (currentTab === 'discussions') renderMain();
+  });
+  catSel.addEventListener('change', renderList);
+
+  renderList();
+  renderMain();
+})();
+</script>
+</body>
+</html>
